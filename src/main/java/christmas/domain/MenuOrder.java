@@ -4,6 +4,7 @@ import christmas.constants.ErrorMessage;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class MenuOrder {
@@ -12,16 +13,34 @@ public class MenuOrder {
     public MenuOrder(List<String> inputOrders){
         for(String inputOrder : inputOrders) {
             validate(inputOrder);
-            String[] arr = inputOrder.split("-");
-            order.put(arr[0], Integer.parseInt(arr[1]));
+            try {
+                String[] arr = inputOrder.split("-");
+                order.put(arr[0], Integer.parseInt(arr[1]));
+            } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+                throw new IllegalArgumentException(ErrorMessage.INVALID_ORDER_ERROR.getMessage());
+            }
         }
 
         boolean isAllDrink = order.keySet().stream()
                 .allMatch(MenuCatalog.DRINK::isValidMenu);
 
-        if (isAllDrink) {
+        boolean isAllValidNames = order.keySet().stream()
+                .allMatch(this::checkValidAll);
+
+        boolean isAllValidCount = order.values().stream()
+                .allMatch(c -> c >= 1);
+
+        boolean isAllUnique = inputOrders.size() == order.size();
+
+        boolean underTwenty = order.values().stream()
+                .mapToInt(Integer::intValue)
+                .sum() <= 20;
+
+        if (isAllDrink || !isAllValidNames || !isAllValidCount || !isAllUnique || !underTwenty) {
            throw new IllegalArgumentException(ErrorMessage.INVALID_ORDER_ERROR.getMessage());
         }
+
+
     }
 
     public int calcAmount() {
@@ -35,6 +54,10 @@ public class MenuOrder {
                 .mapToInt(m -> m.getPrice(name))
                 .sum();
     }
+    private boolean checkValidAll(String name) {
+        return Stream.of(MenuCatalog.values())
+                .anyMatch(m -> m.isValidMenu(name));
+    }
 
     private void validate(String input) {
         if(input.isEmpty()) {
@@ -42,4 +65,10 @@ public class MenuOrder {
         }
     }
 
+    @Override
+    public String toString(){ // List 각각의 요소를 Map
+        return order.keySet().stream()
+                .map((m) ->  m + " " + order.get(m) + "개")
+                .collect(Collectors.joining("\n"));
+    }
 }

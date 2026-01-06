@@ -42,11 +42,4 @@ public enum MenuCatalog {
         }
         return 0;
     }
-
-//    @Override
-//    public String toString(){ // List 각각의 요소를 Map
-//        return menus.stream()
-//                .map((m) ->  m.keySet().stream().map(v -> v + "-" + m.get(v)).collect(Collectors.joining())) // ["양송이 스프", ]
-//                .collect(Collectors.joining(", "));
-//    }
 }
