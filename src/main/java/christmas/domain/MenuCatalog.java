@@ -7,13 +7,13 @@ import java.util.stream.Collectors;
 public enum MenuCatalog {
     MAIN(Map.of(
             "티본스테이크", 55000,
-            "바비큐", 54000,
+            "바비큐립", 54000,
             "해산물파스타", 35000,
-            "크리스마파스타", 25000
+            "크리스마스파스타", 25000
     )),
     DESSERT(Map.of(
             "초코케이크",15000,
-            "아이스크",5000
+            "아이스크림",5000
     )),
     DRINK(Map.of(
             "제로콜라",3000,
@@ -23,7 +23,7 @@ public enum MenuCatalog {
     APPETIZER(Map.of(
             "양송이수프",6000,
             "타파스",5500,
-            "시저샐러",8000
+            "시저샐러드",8000
     ));
 
     private final Map<String,Integer> menus;

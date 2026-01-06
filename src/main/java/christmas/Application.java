@@ -13,35 +13,34 @@ public class Application {
         InputView iv = new InputView();
         OutputView ov = new OutputView();
 
-//        System.out.println(iv.readDate());
-//        System.out.println(iv.readMenuAndCount());
+//        int date = iv.readDate());
+//        List<String> orders = iv.readMenuAndCount();
 
         ov.printStartGuide();
-        ov.printBadge("");
 
-
-        System.out.println(MenuCatalog.MAIN);
-        MenuOrder order = new MenuOrder(List.of("제로콜라-2","레드와인-1", "타파스-17"));
+        MenuOrder order = new MenuOrder(List.of("제로콜라-2","레드와인-1", "아이스크림-17"));
         System.out.println(order);
 
         int count = 0;
+        int dessertCount = order.countDessert();
+        int mainCount = order.countMain();
         int beforeDiscount = order.calcAmount();
 
         if(beforeDiscount >= 120000) {
             count = 1;
         }
 
-        ov.printPresent(0);
+        ov.printPresent(count);
 
         ov.printOriginPrice(numberFormat(beforeDiscount));
 
-        EventPlanner eventPlanner = new EventPlanner();
+        EventPlanner eventPlanner = new EventPlanner(beforeDiscount);
 
         int ddayDiscount = eventPlanner.calculateDDayDiscountPrice(3);
         boolean isWeekend = eventPlanner.isWeekend(3);
-        int dayDiscount = eventPlanner.calculateWeekdaysDiscountPrice(2);
+        int dayDiscount = eventPlanner.calculateWeekdaysDiscountPrice(dessertCount);
         if(isWeekend) {
-            dayDiscount = eventPlanner.calculateWeekendDiscountPrice(1);
+            dayDiscount = eventPlanner.calculateWeekendDiscountPrice(mainCount);
         }
         int specialDiscount = 0;
         int presentDiscount = 0;
@@ -61,12 +60,13 @@ public class Application {
                         numberFormat(specialDiscount),
                         numberFormat(presentDiscount)
                 ), isWeekend);
-        int eventPrice = eventPlanner.calculateEventPrice(3, 1, 2);
+        int eventPrice = eventPlanner.calculateEventPrice(3, mainCount, dessertCount);
         int expectedPrice = beforeDiscount - eventPrice;
 
         ov.printEventPrice(numberFormat(eventPrice));
 
         ov.printExpectedPrice(numberFormat(expectedPrice));
+        ov.printBadge("");
     }
 
     private static String numberFormat(int number) {

@@ -43,6 +43,19 @@ public class MenuOrder {
 
     }
 
+    public int countMain(){
+        return order.keySet().stream()
+                .filter(MenuCatalog.MAIN::isValidMenu)
+                .mapToInt(order::get)
+                .sum();
+    }
+    public int countDessert(){
+        return order.keySet().stream()
+                .filter(MenuCatalog.DESSERT::isValidMenu)
+                .mapToInt(order::get)
+                .sum();
+    }
+
     public int calcAmount() {
         return order.keySet().stream()
                 .mapToInt((m)->askPrice(m) * order.get(m))

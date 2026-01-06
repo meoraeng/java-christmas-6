@@ -4,9 +4,11 @@ import java.util.List;
 
 public class EventPlanner {
     private List<Integer> specialDays;
+    private int beforePrice;
 
-    public EventPlanner() {
+    public EventPlanner(int beforePrice) {
         specialDays = List.of(3,10,17,24,25,31);
+        this.beforePrice = beforePrice;
     }
 
     public int calculateEventPrice(int date, int mainCount, int dessertCount) {
@@ -22,6 +24,10 @@ public class EventPlanner {
 
         if(!isWeekend(date)){
             total += calculateWeekdaysDiscountPrice(dessertCount);
+        }
+
+        if(beforePrice > 120000) {
+            total += 25000;
         }
 
         return total;
