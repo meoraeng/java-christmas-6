@@ -1,6 +1,7 @@
 package christmas.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import christmas.constants.ErrorMessage;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -11,13 +12,20 @@ public class InputView {
 
     public int readDate() {
         System.out.println(READ_DATE_TEXT);
-        String input = Console.readLine();
-        return Integer.parseInt(input);
+
+        String stringInput = Console.readLine();
+        validateEmptyInput(stringInput);
+
+        int intInput = Integer.parseInt(stringInput);
+        validateDate(intInput);
+
+        return intInput;
     }
 
     public List<String> readMenuAndCount() {
         System.out.println(READ_MENU_AND_COUNT_TEXT);
         String input = Console.readLine();
+        validateEmptyInput(input);
 
         return splitStringByComma(input);
     }
@@ -29,9 +37,15 @@ public class InputView {
                 .collect(Collectors.toList());
     }
 
+    private void validateEmptyInput(String input) {
+        if(input.isEmpty()) {
+            throw new IllegalArgumentException(ErrorMessage.BLANK_INPUT_ERROR.getMessage());
+        }
+    }
+
     private void validateDate(int date) {
         if (date > 31 || date < 1) {
-            throw new IllegalArgumentException("날짜 범위 에러");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_DATE_ERROR.getMessage());
         }
     }
 }
