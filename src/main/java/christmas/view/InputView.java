@@ -16,10 +16,14 @@ public class InputView {
         String stringInput = Console.readLine();
         validateEmptyInput(stringInput);
 
-        int intInput = Integer.parseInt(stringInput);
-        validateDate(intInput);
+        try {
+            int intInput = Integer.parseInt(stringInput);
+            validateDate(intInput);
 
-        return intInput;
+            return intInput;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_DATE_ERROR.getMessage());
+        }
     }
 
     public List<String> readMenuAndCount() {

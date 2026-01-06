@@ -14,7 +14,7 @@ public class OutputView {
         printlnFormattedString(EXPECTED_BENEFIT_GUIDE, date);
     }
 
-    public void printMenu(String orders) {
+    public void printMenu(Object orders) {
         System.out.println("<주문 메뉴>");
         System.out.println(orders);
     }

@@ -12,6 +12,10 @@ public class EventPlanner {
     }
 
     public int calculateEventPrice(int date, int mainCount, int dessertCount) {
+        if(beforePrice < 10000) {
+            return 0;
+        }
+
         int total = calculateDDayDiscountPrice(date);
 
         if(isSpecialDay(date)) {
@@ -42,14 +46,26 @@ public class EventPlanner {
     }
 
     public int calculateDDayDiscountPrice(int date) {
+        if(beforePrice < 10000) {
+            return 0;
+        }
+
         return 1000 + 100 * (date-1);
     }
 
     public int calculateWeekendDiscountPrice(int mainCount) {
+        if(beforePrice < 10000) {
+            return 0;
+        }
+
         return 2023 * mainCount;
     }
 
     public int calculateWeekdaysDiscountPrice(int dessertCount) {
+        if(beforePrice < 10000) {
+            return 0;
+        }
+
         return 2023 * dessertCount;
     }
 }
